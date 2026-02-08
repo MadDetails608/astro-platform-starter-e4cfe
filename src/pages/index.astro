@@ -1,19 +1,69 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+import MadisonLayout from '../layouts/MadisonLayout.astro';
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
-</Layout>
+<MadisonLayout title="Madison Detailers | 608">
+    <div class="menu-icon" onclick="toggleMenu()">
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+    </div>
+
+    <div id="sidebar" class="sidebar">
+        <a onclick="showPage('home')">Home / Prices</a>
+        <a onclick="showPage('gallery')">Before & After Photos</a>
+        <a href="https://forms.gle/gNyH9WVzpcVxK6JS6" target="_blank">Book Now</a>
+    </div>
+
+    <header>
+        <h1>MADISON DETAILERS | 608</h1>
+        <p>Professional Auto Detailing</p>
+        <a href="https://forms.gle/gNyH9WVzpcVxK6JS6" target="_blank" class="book-button">BOOK NOW</a>
+    </header>
+
+    <div class="container">
+        <div id="home-page">
+            <section class="card">
+                <h2>Services & Pricing</h2>
+                <p>Exterior Wash: <span class="price">$40</span></p>
+                <p>Interior Detail: <span class="price">$55</span></p>
+                <p>Full Detail: <span class="price">$135+</span></p>
+                <h3>Add-Ons</h3>
+                <p>Clay Bar Treatment: <span class="price">$50</span></p>
+                <p>Headlight Restoration: <span class="price">$25-$40</span></p>
+            </section>
+
+            <section class="card">
+                <h2>Drop-Off Location</h2>
+                <p>📍 <strong>4414 Tompkins Dr, Madison, WI 53716</strong></p>
+                <a href="https://www.google.com/maps/search/?api=1&query=4414+Tompkins+Dr+Madison+WI+53716" target="_blank" class="address-link">Click here for directions</a>
+            </section>
+
+            <section class="card">
+                <h2>Ready for a Clean Ride?</h2>
+                <a href="https://forms.gle/gNyH9WVzpcVxK6JS6" target="_blank" class="book-button">CLICK HERE TO BOOK NOW</a>
+            </section>
+
+            <section class="card">
+                <h2>Reviews</h2>
+                <p>★★★★★ "Amazing work!" - Sarah M.</p>
+                <p style="text-align: center; margin-top: 20px; font-size: 0.9em; border-top: 1px solid #eee; padding-top: 15px;">
+                    Email me at <a href="mailto:maddetails608@gmail.com" class="address-link">maddetails608@gmail.com</a> to have your review mentioned!
+                </p>
+            </section>
+        </div>
+
+        <div id="gallery-page">
+            <section class="card">
+                <h2>Before & After Gallery</h2>
+                <div class="gallery-grid">
+                    <div class="photo-placeholder">BEFORE</div>
+                    <div class="photo-placeholder">AFTER</div>
+                </div>
+                <p style="text-align:center; margin-top:20px;">
+                    <button onclick="showPage('home')" style="padding:10px; cursor:pointer; background:#1a1a1a; color:white; border:none; border-radius:5px;">Back to Prices</button>
+                </p>
+            </section>
+        </div>
+    </div>
+</MadisonLayout>
